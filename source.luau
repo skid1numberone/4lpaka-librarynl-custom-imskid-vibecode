@@ -188,6 +188,26 @@ GlobalWindow.ZIndexBehavior = Enum.ZIndexBehavior.Global;
 GlobalWindow.ResetOnSpawn = false;
 GlobalWindow.Parent = CoreGui;
 
+-- Создаем фоновое изображение для меню
+local CustomBackground = Instance.new("ImageLabel")
+CustomBackground.Name = "CustomBackground"
+CustomBackground.Size = UDim2.new(1, 0, 1, 0)
+CustomBackground.Position = UDim2.new(0, 0, 0, 0)
+CustomBackground.BackgroundTransparency = 1
+CustomBackground.ScaleType = Enum.ScaleType.Crop
+CustomBackground.ZIndex = 0
+CustomBackground.Parent = GlobalWindow -- Прикрепляем к GlobalWindow
+
+-- Функция для конвертации ID в формат Roblox
+local function getAssetUri(input)
+    if not input or input == "" then return "" end
+    local cleanId = tostring(input):gsub("%D", "")
+    if #cleanId > 0 then
+        return "rbxassetid://" .. cleanId
+    end
+    return input
+end
+
 NeverLose.Scales = {
 	Small = UDim2.fromOffset(540,380),
 	Mobile = UDim2.fromOffset(640,385),
