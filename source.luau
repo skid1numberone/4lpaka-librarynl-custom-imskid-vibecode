@@ -228,6 +228,23 @@ if getcustomasset then
 	end);
 end;
 
+function NeverLose:AddSignal(Signal)
+	local RBXSignal = {};
+
+	function RBXSignal:Connect(Callback)
+		table.insert(Signal , Callback);
+	end;
+
+	return RBXSignal;
+end;
+
+function NeverLose:AddQuery(ItemRoot: Frame , Name : string)
+	table.insert(NeverLose.NameRegisitry , {
+		Root = ItemRoot,
+		Idx = Name,
+	});
+end;
+
 function NeverLose:AddQuery(ItemRoot: Frame , Name : string)
 	table.insert(NeverLose.NameRegisitry , {
 		Root = ItemRoot,
