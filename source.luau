@@ -203,9 +203,16 @@ NeverLose.MainColor = Color3.fromRGB(8, 8, 13);
 NeverLose.RegisiteryColor = {};
 NeverLose.NameRegisitry = {};
 NeverLose.IsMosueOverOtherFrame = false;
-NeverLose.GlobalLogo = "rbxassetid://95243245229712"
-NeverLose.ImageColorMapping = "rbxassetid://107200639573661";
+NeverLose.GlobalLogo = "rbxassetid://95243245229712";
+NeverLose.ImageColorMapping = "rbxassetid://4155801252";
 
+if getcustomasset then
+	local link = "https://github.com/4lpaca-pin/NeverLose/blob/main/assets/%s?raw=true";
+	local dir = 'NLAssets';
+
+	if not isfolder(dir) then
+		makefolder(dir);
+	end;
 
 	pcall(function()
 		if not isfile(dir..'/'..'saturation_value_gradient.png') then
@@ -219,14 +226,6 @@ NeverLose.ImageColorMapping = "rbxassetid://107200639573661";
 			NeverLose.ImageColorMapping = getcustomasset(dir..'/'..'saturation_value_gradient.png')
 		end;
 	end);
-end;
-
-function NeverLose:AddSignal(RBXSignal)
-	if NeverLose.UnloadEnabled then
-		table.insert(NeverLose.GlobalSignals,RBXSignal);
-	end;
-
-	return RBXSignal;
 end;
 
 function NeverLose:AddQuery(ItemRoot: Frame , Name : string)
