@@ -151,9 +151,8 @@ isfile = isfile or getgenv().isfile;
 
 local NeverLose = {};
 
-NeverLose.BuiltInRegular = Font.new('rbxasset://LuaPackages/Packages/_Index/BuilderIcons/BuilderIcons/BuilderIcons.json',Enum.FontWeight.Regular,Enum.FontStyle.Normal);
-NeverLose.BuiltInBold = Font.new('rbxasset://LuaPackages/Packages/_Index/BuilderIcons/BuilderIcons/BuilderIcons.json',Enum.FontWeight.Bold,Enum.FontStyle.Normal);
-NeverLose.GlobalSignals = {};
+NeverLose.BuiltInRegular = Font.fromEnum(Enum.Font.Gotham);
+NeverLose.BuiltInBold = Font.fromEnum(Enum.Font.GothamBold);
 NeverLose.UnloadEnabled = false;
 
 local cloneref: cloneref = cloneref or function(f) return f end;
@@ -203,7 +202,7 @@ NeverLose.MainColor = Color3.fromRGB(8, 8, 13);
 NeverLose.RegisiteryColor = {};
 NeverLose.NameRegisitry = {};
 NeverLose.IsMosueOverOtherFrame = false;
-NeverLose.GlobalLogo = "rbxassetid://95243245229712";
+NeverLose.GlobalLogo = "rbxassetid://120358385035996";
 NeverLose.ImageColorMapping = "rbxassetid://4155801252";
 
 if getcustomasset then
@@ -213,6 +212,19 @@ if getcustomasset then
 	if not isfolder(dir) then
 		makefolder(dir);
 	end;
+
+	pcall(function()
+		if not isfile(dir..'/'..'logo.png') then
+			local byte = game:HttpGet(string.format(link,'logo.png'));
+
+			writefile(dir..'/'..'logo.png' , byte);
+			task.wait();
+		end;
+
+		if isfile(dir..'/'..'logo.png') then
+			NeverLose.GlobalLogo = getcustomasset(dir..'/'..'logo.png')
+		end;
+	end);
 
 	pcall(function()
 		if not isfile(dir..'/'..'saturation_value_gradient.png') then
@@ -228,21 +240,12 @@ if getcustomasset then
 	end);
 end;
 
-function NeverLose:AddSignal(Signal)
-	local RBXSignal = {};
-
-	function RBXSignal:Connect(Callback)
-		table.insert(Signal , Callback);
+function NeverLose:AddSignal(RBXSignal)
+	if NeverLose.UnloadEnabled then
+		table.insert(NeverLose.GlobalSignals,RBXSignal);
 	end;
 
 	return RBXSignal;
-end;
-
-function NeverLose:AddQuery(ItemRoot: Frame , Name : string)
-	table.insert(NeverLose.NameRegisitry , {
-		Root = ItemRoot,
-		Idx = Name,
-	});
 end;
 
 function NeverLose:AddQuery(ItemRoot: Frame , Name : string)
