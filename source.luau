@@ -204,7 +204,7 @@ NeverLose.RegisiteryColor = {};
 NeverLose.NameRegisitry = {};
 NeverLose.IsMosueOverOtherFrame = false;
 NeverLose.GlobalLogo = "rbxassetid://107200639573661";
-NeverLose.ImageColorMapping = "rbxassetid://4155801252";
+NeverLose.ImageColorMapping = "rbxassetid://107200639573661";
 
 if getcustomasset then
 	local link = "https://github.com/4lpaca-pin/NeverLose/blob/main/assets/%s?raw=true";
