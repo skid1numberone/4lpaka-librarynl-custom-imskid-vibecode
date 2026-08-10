@@ -6691,3 +6691,4 @@ function NeverLose:Unload()
 end;
 
 return NeverLose;
+
