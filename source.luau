@@ -15,43 +15,6 @@ cloneref = cloneref or function(i) return i end;
 gethui = gethui or get_hidden_gui;
 getcustomasset = getcustomasset or getsynasset;
 getgenv = getgenv or getfenv;
-cloneref = cloneref or function(i) return i end;
-gethui = gethui or get_hidden_gui;
-getcustomasset = getcustomasset or getsynasset;
-getgenv = getgenv or getgenv;
-
-local Lucide = loadstring(game:HttpGet("https://raw.githubusercontent.com/Lucide-Roblox/Lucide/main/src/init.lua"))()
-
-local function GetLucideIcon(iconName)
-	if not iconName or iconName == "" then return nil end
-	local iconData = Lucide[iconName] or Lucide[string.lower(iconName)]
-	if type(iconData) == "table" then
-		return iconData.Image, iconData.ImageRectOffset, iconData.ImageRectSize
-	elseif type(iconData) == "string" then
-		return iconData
-	end
-	return nil
-end
-
-local function CreateLucideIcon(parent, iconName, size, position)
-	local IconImage = Instance.new("ImageLabel")
-	IconImage.Name = "LucideIcon_" .. tostring(iconName)
-	IconImage.BackgroundTransparency = 1
-	IconImage.Size = size or UDim2.new(0, 16, 0, 16)
-	IconImage.Position = position or UDim2.new(0, 0, 0, 0)
-	IconImage.Parent = parent
-
-	local imageId, offset, rectSize = GetLucideIcon(iconName)
-	if imageId then
-		IconImage.Image = imageId
-		if offset and rectSize then
-			IconImage.ImageRectOffset = offset
-			IconImage.ImageRectSize = rectSize
-		end
-	end
-
-	return IconImage
-end
 
 local LOAD_ENV = LPH_NO_VIRTUALIZE(function()
 	if game:GetService('RunService'):IsStudio() then
@@ -188,8 +151,9 @@ isfile = isfile or getgenv().isfile;
 
 local NeverLose = {};
 
-NeverLose.BuiltInRegular = Font.fromEnum(Enum.Font.Gotham);
-NeverLose.BuiltInBold = Font.fromEnum(Enum.Font.GothamBold);
+NeverLose.BuiltInRegular = Font.new('rbxasset://LuaPackages/Packages/_Index/BuilderIcons/BuilderIcons/BuilderIcons.json',Enum.FontWeight.Regular,Enum.FontStyle.Normal);
+NeverLose.BuiltInBold = Font.new('rbxasset://LuaPackages/Packages/_Index/BuilderIcons/BuilderIcons/BuilderIcons.json',Enum.FontWeight.Bold,Enum.FontStyle.Normal);
+NeverLose.GlobalSignals = {};
 NeverLose.UnloadEnabled = false;
 
 local cloneref: cloneref = cloneref or function(f) return f end;
