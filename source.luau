@@ -218,8 +218,8 @@ NeverLose.Scales = {
 NeverLose.IconColor = Color3.fromRGB(255, 255, 255);
 NeverLose.ScreenGui = GlobalWindow;
 NeverLose.Flags = {};
-NeverLose.AccentColor = Color3.fromRGB(255, 120, 0); -- Ярко-оранжевый (для кнопок, ползунков и активных элементов)
-NeverLose.MainColor = Color3.fromRGB(15, 15, 15);     -- Глубокий черный/темно-серый (для фона меню)       -- Тёмный фон
+NeverLose.AccentColor = Color3.fromRGB(255, 255, 255); -- Ярко-оранжевый (для кнопок, ползунков и активных элементов)
+NeverLose.MainColor = Color3.fromRGB(10, 10, 10);     -- Глубокий черный/темно-серый (для фона меню)       -- Тёмный фон
 NeverLose.RegisiteryColor = {};
 NeverLose.NameRegisitry = {};
 NeverLose.IsMosueOverOtherFrame = false;
@@ -1253,6 +1253,38 @@ function NeverLose:CreateShadow(parent , RollingEffect)
 	return Shadow;
 end;
 
+function NeverLose:CreateGlow(parent, glowColor)
+    glowColor = glowColor or NeverLose.AccentColor
+
+    local GlowHolder = Instance.new("ImageLabel")
+    GlowHolder.Name = NeverLose.RandomString()
+    GlowHolder.Parent = parent
+    GlowHolder.AnchorPoint = Vector2.new(0.5, 0.5)
+    GlowHolder.Position = UDim2.new(0.5, 0, 0.5, 0)
+    GlowHolder.Size = UDim2.new(1, 45, 1, 45) -- Размер размытия
+    GlowHolder.BackgroundTransparency = 1
+    GlowHolder.Image = "rbxassetid://5028857472" -- Текстура мягкого свечения
+    GlowHolder.ImageColor3 = glowColor
+    GlowHolder.ImageTransparency = 0.8
+    GlowHolder.ScaleType = Enum.ScaleType.Slice
+    GlowHolder.SliceCenter = Rect.new(24, 24, 276, 276)
+    GlowHolder.ZIndex = parent.ZIndex - 1
+
+    local Glow = {}
+    
+    function Glow:SetColor(color)
+        GlowHolder.ImageColor3 = color
+    end
+
+    function Glow:SetTransparency(transparency)
+        NeverLose.PlayAnimate(GlowHolder, SlowyTween, {
+            ImageTransparency = transparency
+        })
+    end
+
+    return Glow
+end
+
 function NeverLose:CreateOptionWindow(Frame: Frame , Zindex)
 	Zindex = Zindex or 9;
 
@@ -1789,12 +1821,39 @@ function NeverLose:RegisiterHandler(Handler: Frame , Signal)
 			Root = Toggle	
 		};
 
+		-- Добавляем Glow к Toggle
+		local ToggleGlow = NeverLose:CreateGlow(Toggle, NeverLose.AccentColor)
+		ToggleGlow:SetTransparency(1)
+
 		ToggleLib.SetUI = LPH_NO_VIRTUALIZE(function(value)
 			if value then
 				NeverLose.PlayAnimate(Toggle,SlowyTween,{
 					BackgroundTransparency = 0,
 					BackgroundColor3 = NeverLose.AccentColor
 				})
+
+				NeverLose.PlayAnimate(Circle,SlowyTween,{
+					BackgroundColor3 = Color3.fromRGB(255, 255, 255),
+					BackgroundTransparency = 0,
+					Position = UDim2.new(0.7, 0, 0.5, 0)
+				})
+
+				ToggleGlow:SetTransparency(0.4) -- Включаем свечение при активации
+			else
+				NeverLose.PlayAnimate(Toggle,SlowyTween,{
+					BackgroundTransparency = 0,
+					BackgroundColor3 = Color3.fromRGB(10, 13, 21)
+				})
+
+				NeverLose.PlayAnimate(Circle,SlowyTween,{
+					BackgroundColor3 = Color3.fromRGB(255, 255, 255),
+					BackgroundTransparency = 0.500,
+					Position = UDim2.new(0.300000012, 0, 0.5, 0)
+				})
+
+				ToggleGlow:SetTransparency(1) -- Выключаем свечение
+			end;
+		end);
 
 				NeverLose.PlayAnimate(Circle,SlowyTween,{
 					BackgroundColor3 = Color3.fromRGB(255, 255, 255),
@@ -1813,7 +1872,7 @@ function NeverLose:RegisiterHandler(Handler: Frame , Signal)
 					Position = UDim2.new(0.300000012, 0, 0.5, 0)
 				})
 			end;
-		end);
+		end;
 
 		ToggleLib.SetVisible = LPH_NO_VIRTUALIZE(function(value)
 			if value then
